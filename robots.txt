@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://madebymass.co.uk/sitemap.xml
