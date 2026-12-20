@@ -68,7 +68,7 @@
   }
 
   function policyHref() {
-    var a = document.querySelector('a[href*="cookies/index.html"]');
+    var a = document.querySelector('a[href*="cookies/"]');
     return a ? a.getAttribute('href') : '/cookies/';
   }
 
