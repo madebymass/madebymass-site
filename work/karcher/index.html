@@ -476,5 +476,6 @@ var A=S.filter(function(e){return e.closest('.tile.auto')});var B=S.filter(funct
 if(A.length){var ia=new IntersectionObserver(function(es){es.forEach(function(en){play(en.target,en.isIntersecting)})},{rootMargin:'-10% 0px -10% 0px'});A.forEach(function(e){ia.observe(e)})}
 if(matchMedia('(hover:hover)').matches){B.forEach(function(e){var t=e.closest('.tile');t.addEventListener('mouseenter',function(){play(e,true)});t.addEventListener('mouseleave',function(){play(e,false)});t.addEventListener('focus',function(){play(e,true)});t.addEventListener('blur',function(){play(e,false)})})}
 else{var io=new IntersectionObserver(function(es){es.forEach(function(en){play(en.target,en.isIntersecting)})},{rootMargin:'-30% 0px -30% 0px'});B.forEach(function(e){io.observe(e)})}})();</script><script src="../../assets/js/smooth.js" defer></script>
+<script src="/assets/js/consent.js" defer></script>
 </body>
 </html>

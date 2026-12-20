@@ -274,7 +274,7 @@ function paint(){var n=Q[i].type?qs.indexOf(Q[i]):(Q[i].k==='done'?qs.length:-1)
 function joinList(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1]}
 function send(){if(!real)return 'none';var map={name:A.name,email:A.email,company:A.company,brief:A.idea,channels:joinList(A.channels),markets:A.markets,deadline:A.when,files:A.files||'',source:A.source};Object.keys(map).forEach(function(k){var f=real.elements[k];if(f)f.value=map[k]});
   var act=real.getAttribute('action');if(!act||/claude|localhost|file:/.test(location.href))return 'preview';
-  fetch(act,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(real)}).then(function(r){var n=document.getElementById('bNote');if(n)n.textContent=r.ok?'Sent. We\u2019ll be in touch.':'Something went wrong. Email studio@madebymass.co.uk instead.'}).catch(function(){var n=document.getElementById('bNote');if(n)n.textContent='Something went wrong. Email studio@madebymass.co.uk instead.'});return 'sending'}
+  fetch(act,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(real)}).then(function(r){if(r.ok&&window.massTrack)massTrack('generate_lead',{form_location:'contact'});var n=document.getElementById('bNote');if(n)n.textContent=r.ok?'Sent. We\u2019ll be in touch.':'Something went wrong. Email studio@madebymass.co.uk instead.'}).catch(function(){var n=document.getElementById('bNote');if(n)n.textContent='Something went wrong. Email studio@madebymass.co.uk instead.'});return 'sending'}
 function render(focus){var q=Q[i],h='';
  if(q.k==='intro'){h='<div class="step"><h2>Tell us about your project.</h2><div class="acts"><button type="button" class="go-b" data-act="next"><i></i>Start your brief</button><span class="hint-b">Nine quick questions · about a minute</span></div></div>'}
  else if(q.k==='done'){var m={'Just one':'one market','2 to 5':'2 to 5 markets','6 to 20':'6 to 20 markets','20 plus':'20 plus markets'}[A.markets]||'',w={'As soon as possible':'as soon as possible','This month':'this month','Next quarter':'next quarter','Just exploring':'whenever it\u2019s ready'}[A.when]||'',st=send();
@@ -299,5 +299,6 @@ form.addEventListener('click',function(e){var b=e.target.closest('button');if(!b
 render(false);
 })();</script>
 <script src="../assets/js/smooth.js" defer></script>
+<script src="/assets/js/consent.js" defer></script>
 </body>
 </html>

@@ -1180,7 +1180,7 @@ new IntersectionObserver(function(es){run=es[0].isIntersecting;if(run&&!raf)raf=
         if(/claude|localhost|file:/.test(location.href)){ if(note) note.textContent='Preview: nothing was sent.'; return; }
         var d=new URLSearchParams({access_key:'3630a268-3c8d-4978-b229-225850292a06',subject:'New brief from madebymass.co.uk (homepage)',from_name:'Mass website',name:A.name||'',email:A.email||'',company:A.company||'',brief:A.idea||'',channels:(A.channels||[]).join(', '),markets:A.markets||'',deadline:A.when||'',source:A.source||'',files:'',landing:'homepage'});
         fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded','Accept':'application/json'},body:d.toString()})
-          .then(function(r){ if(note) note.textContent = r.ok ? 'Sent. We\u2019ll be in touch.' : 'Something went wrong. Email studio@madebymass.co.uk'; })
+          .then(function(r){ if(r.ok && window.massTrack) massTrack('generate_lead',{form_location:'homepage'}); if(note) note.textContent = r.ok ? 'Sent. We\u2019ll be in touch.' : 'Something went wrong. Email studio@madebymass.co.uk'; })
           .catch(function(){ if(note) note.textContent='Something went wrong. Email studio@madebymass.co.uk'; });
       },0);
     } else {
@@ -1612,5 +1612,6 @@ function scan(){[].forEach.call(document.querySelectorAll('img.lv-i:not([data-lv
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',scan):scan();
 var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){[].forEach.call(document.querySelectorAll('img.lv-i'),place)},120)});
 setInterval(function(){[].forEach.call(document.querySelectorAll('.tile img.lv-i'),place)},700)})();</script><script src="assets/js/smooth.js" defer></script>
+<script src="/assets/js/consent.js" defer></script>
 </body>
 </html>
