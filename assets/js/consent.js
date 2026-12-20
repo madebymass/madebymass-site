@@ -62,7 +62,7 @@
       '.cc button{appearance:none;cursor:pointer;font:600 14px/1 var(--sans,"Chakra Petch",Arial,sans-serif);padding:12px 18px;border:1px solid #fff;background:#fff;color:#000}' +
       '.cc button.n{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}' +
       '.cc button:focus-visible{outline:2px solid #fff;outline-offset:2px}' +
-      '.cc-link{background:none;border:0;padding:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}' +
+      '.cc-link{white-space:nowrap;background:none;border:0;padding:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}' +
       '@media (prefers-reduced-motion:reduce){.cc{transition:none}}';
     document.head.appendChild(st);
   }
